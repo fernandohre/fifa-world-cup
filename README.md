@@ -5,6 +5,109 @@ tournament form ahead of their Round-of-16 match (2026-07-05). It pulls real
 match data, structures it, produces comparison charts, and writes a short
 data-driven English recap.
 
+## Architecture
+
+Following the [C4 model](https://c4model.com/), rendered as Mermaid so it shows
+directly on GitHub.
+
+### Level 1 — System context
+
+Who uses the system and which external data sources it depends on.
+
+```mermaid
+flowchart LR
+    user(["You<br/>(analyst / content creator)"])
+
+    subgraph system["WC2026 Analysis System"]
+        pipeline["Data pipeline<br/>main.py"]
+        dashboard["Interactive dashboard<br/>dashboard.py (Streamlit)"]
+    end
+
+    of[("openfootball<br/>public-domain JSON")]
+    fifa[("Unofficial FIFA API<br/>api.fifa.com/api/v3")]
+
+    user -->|python main.py| pipeline
+    user -->|streamlit run + explores| dashboard
+    pipeline -->|HTTP GET goals and results| of
+    pipeline -->|HTTP GET cards and lineups| fifa
+    pipeline -->|writes JSON, PNG, MD| dashboard
+```
+
+### Level 2/3 — Components & data flow
+
+How the modules interact. Cylinders are on-disk stores; the pipeline is
+orchestrated end-to-end by `main.py`.
+
+```mermaid
+flowchart TB
+    user(["You"])
+
+    subgraph ext["External sources"]
+        of[("openfootball JSON")]
+        fifaapi[("FIFA API v3")]
+    end
+
+    subgraph raw["data/raw (cache)"]
+        rawof[("worldcup2026.json")]
+        rawfifa[("fifa_*.json")]
+    end
+
+    subgraph pipe["Pipeline · main.py"]
+        fetch["fetch.py"]
+        fifamod["fifa.py"]
+        transform["transform.py"]
+        analyze["analyze.py"]
+        visualize["visualize.py"]
+        summary["write_summary.py"]
+    end
+
+    subgraph proc["data/processed"]
+        matches[("matches.json")]
+        summ[("summary.json")]
+        disc[("discipline.json")]
+        lineups[("lineups.json")]
+    end
+
+    subgraph out["output"]
+        png[("charts *.png")]
+        md[("summary.md")]
+    end
+
+    subgraph dash["Dashboard · dashboard.py"]
+        dd["dashboard_data.py<br/>join helpers"]
+        i18n["i18n.py<br/>EN-US / PT-BR"]
+    end
+
+    user -->|python main.py| fetch
+    user -->|streamlit run| dash
+
+    of --> fetch --> rawof --> transform
+    fifaapi --> fifamod --> rawfifa --> fifamod
+    transform --> matches
+    matches --> analyze --> summ
+    fifamod --> disc
+    fifamod --> lineups
+
+    matches --> visualize
+    summ --> visualize --> png
+    disc --> visualize
+    summ --> summary
+    disc --> summary --> md
+
+    matches --> dd
+    summ --> dd
+    disc --> dd
+    lineups --> dd
+    dd --> dash
+    i18n --> dash
+```
+
+**Reading it:** openfootball supplies goals/results (`fetch.py` → `transform.py`
+→ `analyze.py`); the unofficial FIFA API supplies cards + lineups (`fifa.py`).
+Both land in `data/processed/`, which `visualize.py` and `write_summary.py` turn
+into charts and a recap, and which the Streamlit dashboard reads live via
+`dashboard_data.py` (with `i18n.py` localizing every label).
+
 ## Requirements
 
 - **Python 3.10+**
