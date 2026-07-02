@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 data/raw/
 .venv/
+streamlit.log
+
+# Internal planning/spec docs — kept local, not published
+docs/superpowers/
