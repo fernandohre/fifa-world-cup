@@ -41,7 +41,12 @@ source .venv/bin/activate
 streamlit run dashboard.py
 ```
 
-It opens in your browser (http://localhost:8501) with:
+It opens in your browser (http://localhost:8501). Use the **Language** selector
+in the sidebar to switch between **English (EN-US)** and **Português (PT-BR)** —
+all labels, tables, tabs, team names, result codes (W/D/L ↔ V/E/D), and position
+codes (GK/DEF/… ↔ GOL/ZAG/…) are translated.
+
+Tabs:
 - **At a glance** — form, goals, and cards/game for both teams
 - **Overview** — goals per game + form trajectory, with sortable match tables
 - **Goal timing** — first- vs second-half split
@@ -103,7 +108,8 @@ src/fifa.py             Unofficial FIFA API adapter (cards + lineups)
 src/visualize.py        Charts (matplotlib)
 src/write_summary.py    Templated English recap
 src/dashboard_data.py   Data-join helpers for the dashboard
-tests/                  pytest suite (31 tests)
+src/i18n.py             EN-US / PT-BR translations for the dashboard
+tests/                  pytest suite (39 tests)
 ```
 
 ## Notes
