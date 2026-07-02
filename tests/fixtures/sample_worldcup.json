@@ -1,0 +1,37 @@
+{
+  "name": "World Cup 2026",
+  "matches": [
+    {
+      "date": "2026-06-13", "team1": "Brazil", "team2": "Morocco",
+      "group": "Group C", "round": "Matchday 1",
+      "score": { "ht": [1, 1], "ft": [1, 1] },
+      "goals1": [ { "minute": "32", "name": "Vinícius Júnior" } ],
+      "goals2": [ { "minute": "21", "name": "Ismael Saibari" } ]
+    },
+    {
+      "date": "2026-06-24", "team1": "Scotland", "team2": "Brazil",
+      "group": "Group C", "round": "Matchday 3",
+      "score": { "ht": [0, 2], "ft": [0, 3] },
+      "goals1": [],
+      "goals2": [
+        { "minute": "7", "name": "Vinícius Júnior" },
+        { "minute": "45+3", "name": "Vinícius Júnior" },
+        { "minute": "60", "name": "Matheus Cunha" }
+      ]
+    },
+    {
+      "date": "2026-06-29", "team1": "Brazil", "team2": "Japan",
+      "round": "Round of 32", "num": 75,
+      "score": { "ht": [0, 1], "ft": [2, 1] },
+      "goals1": [
+        { "minute": "56", "name": "Casemiro" },
+        { "minute": "90+5", "name": "Gabriel Martinelli" }
+      ],
+      "goals2": [ { "minute": "29", "name": "Kaishu Sano" } ]
+    },
+    {
+      "date": "2026-07-05", "team1": "Brazil", "team2": "Norway",
+      "round": "Round of 16", "num": 89
+    }
+  ]
+}

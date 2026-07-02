@@ -1,0 +1,261 @@
+{
+  "Brazil": [
+    {
+      "team": "Brazil",
+      "opponent": "Morocco",
+      "date": "2026-06-13",
+      "stage": "group",
+      "home": true,
+      "goals_for": 1,
+      "goals_against": 1,
+      "result": "D",
+      "goals_for_events": [
+        {
+          "minute": "32",
+          "half": 1,
+          "scorer": "Vinícius Júnior"
+        }
+      ],
+      "goals_against_events": [
+        {
+          "minute": "21",
+          "half": 1,
+          "scorer": "Ismael Saibari"
+        }
+      ]
+    },
+    {
+      "team": "Brazil",
+      "opponent": "Haiti",
+      "date": "2026-06-19",
+      "stage": "group",
+      "home": true,
+      "goals_for": 3,
+      "goals_against": 0,
+      "result": "W",
+      "goals_for_events": [
+        {
+          "minute": "23",
+          "half": 1,
+          "scorer": "Matheus Cunha"
+        },
+        {
+          "minute": "36",
+          "half": 1,
+          "scorer": "Matheus Cunha"
+        },
+        {
+          "minute": "45+3",
+          "half": 1,
+          "scorer": "Vinícius Júnior"
+        }
+      ],
+      "goals_against_events": []
+    },
+    {
+      "team": "Brazil",
+      "opponent": "Scotland",
+      "date": "2026-06-24",
+      "stage": "group",
+      "home": false,
+      "goals_for": 3,
+      "goals_against": 0,
+      "result": "W",
+      "goals_for_events": [
+        {
+          "minute": "7",
+          "half": 1,
+          "scorer": "Vinícius Júnior"
+        },
+        {
+          "minute": "45+3",
+          "half": 1,
+          "scorer": "Vinícius Júnior"
+        },
+        {
+          "minute": "60",
+          "half": 2,
+          "scorer": "Matheus Cunha"
+        }
+      ],
+      "goals_against_events": []
+    },
+    {
+      "team": "Brazil",
+      "opponent": "Japan",
+      "date": "2026-06-29",
+      "stage": "knockout",
+      "home": true,
+      "goals_for": 2,
+      "goals_against": 1,
+      "result": "W",
+      "goals_for_events": [
+        {
+          "minute": "56",
+          "half": 2,
+          "scorer": "Casemiro"
+        },
+        {
+          "minute": "90+5",
+          "half": 2,
+          "scorer": "Gabriel Martinelli"
+        }
+      ],
+      "goals_against_events": [
+        {
+          "minute": "29",
+          "half": 1,
+          "scorer": "Kaishu Sano"
+        }
+      ]
+    }
+  ],
+  "Norway": [
+    {
+      "team": "Norway",
+      "opponent": "Iraq",
+      "date": "2026-06-16",
+      "stage": "group",
+      "home": false,
+      "goals_for": 4,
+      "goals_against": 1,
+      "result": "W",
+      "goals_for_events": [
+        {
+          "minute": "29",
+          "half": 1,
+          "scorer": "Erling Haaland"
+        },
+        {
+          "minute": "43",
+          "half": 1,
+          "scorer": "Erling Haaland"
+        },
+        {
+          "minute": "76",
+          "half": 2,
+          "scorer": "Leo Østigard"
+        },
+        {
+          "minute": "90+6",
+          "half": 2,
+          "scorer": "Aymen Hussein"
+        }
+      ],
+      "goals_against_events": [
+        {
+          "minute": "39",
+          "half": 1,
+          "scorer": "Aymen Hussein"
+        }
+      ]
+    },
+    {
+      "team": "Norway",
+      "opponent": "Senegal",
+      "date": "2026-06-22",
+      "stage": "group",
+      "home": true,
+      "goals_for": 3,
+      "goals_against": 2,
+      "result": "W",
+      "goals_for_events": [
+        {
+          "minute": "43",
+          "half": 1,
+          "scorer": "Marcus Holmgren Pedersen"
+        },
+        {
+          "minute": "48",
+          "half": 2,
+          "scorer": "Erling Haaland"
+        },
+        {
+          "minute": "58",
+          "half": 2,
+          "scorer": "Erling Haaland"
+        }
+      ],
+      "goals_against_events": [
+        {
+          "minute": "53",
+          "half": 2,
+          "scorer": "Ismaïla Sarr"
+        },
+        {
+          "minute": "90+3",
+          "half": 2,
+          "scorer": "Ismaïla Sarr"
+        }
+      ]
+    },
+    {
+      "team": "Norway",
+      "opponent": "France",
+      "date": "2026-06-26",
+      "stage": "group",
+      "home": true,
+      "goals_for": 1,
+      "goals_against": 4,
+      "result": "L",
+      "goals_for_events": [
+        {
+          "minute": "21",
+          "half": 1,
+          "scorer": "Thelo Aasgaard"
+        }
+      ],
+      "goals_against_events": [
+        {
+          "minute": "7",
+          "half": 1,
+          "scorer": "Ousmane Dembélé"
+        },
+        {
+          "minute": "20",
+          "half": 1,
+          "scorer": "Ousmane Dembélé"
+        },
+        {
+          "minute": "32",
+          "half": 1,
+          "scorer": "Ousmane Dembélé"
+        },
+        {
+          "minute": "90+4",
+          "half": 2,
+          "scorer": "Désiré Doué"
+        }
+      ]
+    },
+    {
+      "team": "Norway",
+      "opponent": "Ivory Coast",
+      "date": "2026-06-30",
+      "stage": "knockout",
+      "home": false,
+      "goals_for": 2,
+      "goals_against": 1,
+      "result": "W",
+      "goals_for_events": [
+        {
+          "minute": "39",
+          "half": 1,
+          "scorer": "Antonio Nusa"
+        },
+        {
+          "minute": "86",
+          "half": 2,
+          "scorer": "Erling Haaland"
+        }
+      ],
+      "goals_against_events": [
+        {
+          "minute": "74",
+          "half": 2,
+          "scorer": "Amad Diallo"
+        }
+      ]
+    }
+  ]
+}

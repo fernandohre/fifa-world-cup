@@ -1,0 +1,63 @@
+{
+  "teams": [
+    {
+      "team": "Brazil",
+      "played": 4,
+      "wins": 3,
+      "draws": 1,
+      "losses": 0,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "W"
+      ],
+      "goals_for": 9,
+      "goals_against": 2,
+      "goal_diff": 7,
+      "gf_per_game": 2.25,
+      "ga_per_game": 0.5,
+      "first_half_scored": 6,
+      "second_half_scored": 3,
+      "first_half_conceded": 2,
+      "second_half_conceded": 0,
+      "scorers": {
+        "Vinícius Júnior": 4,
+        "Matheus Cunha": 3,
+        "Casemiro": 1,
+        "Gabriel Martinelli": 1
+      }
+    },
+    {
+      "team": "Norway",
+      "played": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "goals_for": 10,
+      "goals_against": 8,
+      "goal_diff": 2,
+      "gf_per_game": 2.5,
+      "ga_per_game": 2.0,
+      "first_half_scored": 5,
+      "second_half_scored": 5,
+      "first_half_conceded": 4,
+      "second_half_conceded": 4,
+      "scorers": {
+        "Erling Haaland": 5,
+        "Leo Østigard": 1,
+        "Aymen Hussein": 1,
+        "Marcus Holmgren Pedersen": 1,
+        "Thelo Aasgaard": 1,
+        "Antonio Nusa": 1
+      }
+    }
+  ],
+  "generated": "2026-07-02"
+}
