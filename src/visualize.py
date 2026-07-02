@@ -82,6 +82,29 @@ def _cumulative_gd(raw, teams, out_path):
     plt.close(fig)
 
 
+def render_discipline(discipline_by_team: dict, out_path: str) -> str:
+    """Grouped bars of yellow vs red cards per team. Returns the output path."""
+    teams = list(discipline_by_team.keys())
+    cats = ["Yellow", "Red"]
+    x = range(len(cats))
+    width = 0.38
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    for i, team in enumerate(teams):
+        d = discipline_by_team[team]
+        vals = [d.get("yellow", 0), d.get("red", 0)]
+        ax.bar([p + (i - 0.5) * width for p in x], vals, width=width,
+               label=team, color=TEAM_COLORS.get(team, "#333"))
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(cats)
+    ax.set_ylabel("Cards (tournament total)")
+    ax.set_title("Discipline: cards by type", fontweight="bold")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=130)
+    plt.close(fig)
+    return out_path
+
+
 def render_charts(
     raw: dict, out_dir: str, teams: tuple[str, str] = ("Brazil", "Norway")
 ) -> list[str]:

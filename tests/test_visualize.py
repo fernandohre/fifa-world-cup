@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from src.visualize import goals_series, render_charts
+from src.visualize import goals_series, render_charts, render_discipline
 from src.transform import team_matches
 
 FIXTURE = json.loads(
@@ -25,3 +25,15 @@ def test_render_charts_writes_three_pngs(tmp_path):
     for p in paths:
         assert Path(p).exists()
         assert Path(p).stat().st_size > 0
+
+
+def test_render_discipline_writes_png(tmp_path):
+    out = tmp_path / "discipline.png"
+    disc = {
+        "Brazil": {"yellow": 5, "red": 0},
+        "Norway": {"yellow": 8, "red": 1},
+    }
+    result = render_discipline(disc, str(out))
+    assert result == str(out)
+    assert out.exists()
+    assert out.stat().st_size > 0

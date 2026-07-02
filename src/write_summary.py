@@ -14,10 +14,36 @@ def _tendency(first: int, second: int) -> str:
     return "evenly across both halves"
 
 
-def render_summary(comparison: dict) -> str:
+def _discipline_sentence(a_name: str, b_name: str, discipline: dict) -> str:
+    da = discipline.get(a_name, {})
+    db = discipline.get(b_name, {})
+    return (
+        f"On discipline, {a_name} have taken {da.get('yellow', 0)} yellow and "
+        f"{da.get('red', 0)} red cards ({da.get('cards_per_game', 0)} per game) "
+        f"to {b_name}'s {db.get('yellow', 0)} yellow and {db.get('red', 0)} red "
+        f"({db.get('cards_per_game', 0)} per game). "
+    )
+
+
+def render_summary(comparison: dict, discipline: dict | None = None) -> str:
     a, b = comparison["teams"]
     a_tend = _tendency(a["first_half_scored"], a["second_half_scored"])
     b_tend = _tendency(b["first_half_scored"], b["second_half_scored"])
+
+    if discipline:
+        discipline_line = _discipline_sentence(a["team"], b["team"], discipline)
+        caveat = (
+            "Note: this free dataset covers goals, results, cards and lineups "
+            "— possession and shots were not available, so shot efficiency is "
+            "outside this read."
+        )
+    else:
+        discipline_line = ""
+        caveat = (
+            "Note: this free dataset covers goals and results only — "
+            "possession, shots, and cards were not available, so shot "
+            "efficiency and discipline are outside this read."
+        )
 
     return (
         f"## Brazil vs Norway — Round of 16 form check\n\n"
@@ -37,9 +63,8 @@ def render_summary(comparison: dict) -> str:
         f"({a['first_half_scored']} first-half, {a['second_half_scored']} "
         f"second-half goals), while {b['team']} score {b_tend} "
         f"({b['first_half_scored']} vs {b['second_half_scored']}). "
+        f"{discipline_line}"
         f"{b['team']}'s higher output but leakier defence suggests an "
         f"open game if they push; {a['team']}'s tighter back line is the "
-        f"edge on paper. Note: this free dataset covers goals and results "
-        f"only — possession, shots, and cards were not available, so shot "
-        f"efficiency and discipline are outside this read."
+        f"edge on paper. {caveat}"
     )

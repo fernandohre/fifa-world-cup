@@ -1,0 +1,138 @@
+{
+  "summary": {
+    "Brazil": {
+      "played": 4,
+      "yellow": 7,
+      "red": 0,
+      "cards_per_game": 1.75
+    },
+    "Norway": {
+      "played": 4,
+      "yellow": 2,
+      "red": 0,
+      "cards_per_game": 0.5
+    }
+  },
+  "detail": {
+    "Brazil": [
+      {
+        "opponent": "Morocco",
+        "date": "2026-06-13",
+        "yellow": 2,
+        "red": 0,
+        "cards": [
+          {
+            "minute": "37'",
+            "player": "CASEMIRO",
+            "card": "yellow",
+            "card_code": 1
+          },
+          {
+            "minute": "43'",
+            "player": "ROGER IBANEZ",
+            "card": "yellow",
+            "card_code": 1
+          }
+        ]
+      },
+      {
+        "opponent": "Haiti",
+        "date": "2026-06-20",
+        "yellow": 1,
+        "red": 0,
+        "cards": [
+          {
+            "minute": "65'",
+            "player": "DOUGLAS SANTOS",
+            "card": "yellow",
+            "card_code": 1
+          }
+        ]
+      },
+      {
+        "opponent": "Scotland",
+        "date": "2026-06-24",
+        "yellow": 2,
+        "red": 0,
+        "cards": [
+          {
+            "minute": "62'",
+            "player": "DANILO",
+            "card": "yellow",
+            "card_code": 1
+          },
+          {
+            "minute": "82'",
+            "player": "FABINHO",
+            "card": "yellow",
+            "card_code": 1
+          }
+        ]
+      },
+      {
+        "opponent": "Japan",
+        "date": "2026-06-29",
+        "yellow": 2,
+        "red": 0,
+        "cards": [
+          {
+            "minute": "14'",
+            "player": "CASEMIRO",
+            "card": "yellow",
+            "card_code": 1
+          },
+          {
+            "minute": "48'",
+            "player": "DANILO",
+            "card": "yellow",
+            "card_code": 1
+          }
+        ]
+      }
+    ],
+    "Norway": [
+      {
+        "opponent": "Iraq",
+        "date": "2026-06-16",
+        "yellow": 0,
+        "red": 0,
+        "cards": []
+      },
+      {
+        "opponent": "Senegal",
+        "date": "2026-06-23",
+        "yellow": 0,
+        "red": 0,
+        "cards": []
+      },
+      {
+        "opponent": "France",
+        "date": "2026-06-26",
+        "yellow": 1,
+        "red": 0,
+        "cards": [
+          {
+            "minute": "10'",
+            "player": "Patrick BERG",
+            "card": "yellow",
+            "card_code": 1
+          }
+        ]
+      },
+      {
+        "opponent": "Côte d'Ivoire",
+        "date": "2026-06-30",
+        "yellow": 1,
+        "red": 0,
+        "cards": [
+          {
+            "minute": "45'+1'",
+            "player": "Antonio NUSA",
+            "card": "yellow",
+            "card_code": 1
+          }
+        ]
+      }
+    ]
+  }
+}

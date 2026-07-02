@@ -1,0 +1,43 @@
+{
+  "IdMatch": "400021456",
+  "IdStage": "289273",
+  "HomeTeam": {
+    "Score": 1,
+    "IdTeam": "43924",
+    "Tactics": "4-4-2",
+    "TeamName": [{ "Locale": "en-GB", "Description": "Brazil" }],
+    "Players": [
+      { "IdPlayer": "p-alisson", "ShirtNumber": 1, "Status": 1, "Position": 0,
+        "PlayerName": [{ "Locale": "en-GB", "Description": "ALISSON" }] },
+      { "IdPlayer": "p-marquinhos", "ShirtNumber": 4, "Status": 1, "Position": 1,
+        "PlayerName": [{ "Locale": "en-GB", "Description": "MARQUINHOS" }] },
+      { "IdPlayer": "p-casemiro", "ShirtNumber": 5, "Status": 1, "Position": 2,
+        "PlayerName": [{ "Locale": "en-GB", "Description": "CASEMIRO" }] },
+      { "IdPlayer": "p-vini", "ShirtNumber": 7, "Status": 1, "Position": 3,
+        "PlayerName": [{ "Locale": "en-GB", "Description": "VINICIUS JUNIOR" }] },
+      { "IdPlayer": "p-ederson", "ShirtNumber": 23, "Status": 2, "Position": 0,
+        "PlayerName": [{ "Locale": "en-GB", "Description": "EDERSON" }] }
+    ],
+    "Bookings": [
+      { "Card": 1, "Minute": "37'", "IdPlayer": "p-casemiro", "IdTeam": "43924" }
+    ],
+    "Goals": [],
+    "Substitutions": []
+  },
+  "AwayTeam": {
+    "Score": 1,
+    "IdTeam": "43800",
+    "Tactics": "4-3-3",
+    "TeamName": [{ "Locale": "en-GB", "Description": "Morocco" }],
+    "Players": [
+      { "IdPlayer": "m-gk", "ShirtNumber": 1, "Status": 1, "Position": 0,
+        "PlayerName": [{ "Locale": "en-GB", "Description": "BOUNOU" }] }
+    ],
+    "Bookings": [
+      { "Card": 1, "Minute": "12'", "IdPlayer": "m-gk", "IdTeam": "43800" },
+      { "Card": 2, "Minute": "80'", "IdPlayer": "m-gk", "IdTeam": "43800" }
+    ],
+    "Goals": [],
+    "Substitutions": []
+  }
+}
