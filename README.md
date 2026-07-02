@@ -31,6 +31,28 @@ python main.py --refresh         # force re-download of source data
 
 That's it. Outputs are written to `data/processed/` and `output/`.
 
+## Interactive dashboard
+
+After running `python main.py` at least once (to generate the data), launch the
+local dashboard:
+
+```bash
+source .venv/bin/activate
+streamlit run dashboard.py
+```
+
+It opens in your browser (http://localhost:8501) with:
+- **At a glance** — form, goals, and cards/game for both teams
+- **Overview** — goals per game + form trajectory, with sortable match tables
+- **Goal timing** — first- vs second-half split
+- **Discipline** — cards by type and a per-match booking log
+- **Match explorer** — pick any match to see its goal timeline, starting XI +
+  formation, and cards
+- **Raw data** — browse the underlying JSON
+
+If the data hasn't been generated yet, the dashboard shows a **Generate data**
+button that runs the pipeline for you.
+
 ## Outputs
 
 | File | Contents |
@@ -73,13 +95,15 @@ BALLDONTLIE) that emits the same `data/processed/matches.json` shape.
 
 ```
 main.py                 Pipeline entry point (fetch → transform → analyze → visualize → recap)
+dashboard.py            Streamlit interactive dashboard
 src/fetch.py            Download + cache the openfootball dataset
 src/transform.py        Team-oriented per-match records + goal-timing
 src/analyze.py          Comparison summary (form, goals, timing)
 src/fifa.py             Unofficial FIFA API adapter (cards + lineups)
 src/visualize.py        Charts (matplotlib)
 src/write_summary.py    Templated English recap
-tests/                  pytest suite (27 tests)
+src/dashboard_data.py   Data-join helpers for the dashboard
+tests/                  pytest suite (31 tests)
 ```
 
 ## Notes
