@@ -1,56 +1,91 @@
 # Brazil vs Norway — WC2026 Round of 16 Data Experiment
 
-A small Python pipeline comparing Brazil's and Norway's FIFA World Cup 2026
-tournament form ahead of their Round-of-16 match (2026-07-05).
+A small Python pipeline that compares Brazil's and Norway's FIFA World Cup 2026
+tournament form ahead of their Round-of-16 match (2026-07-05). It pulls real
+match data, structures it, produces comparison charts, and writes a short
+data-driven English recap.
+
+## Requirements
+
+- **Python 3.10+**
+- Internet access on first run (data is cached afterwards)
+
+## Run it locally
+
+```bash
+# 1. Clone / open the project
+cd fifa-world-cup
+
+# 2. Create and activate a virtual environment
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+# (equivalent to: pip install requests pandas matplotlib pytest)
+
+# 4. Run the pipeline
+python main.py                   # uses cached data if present
+python main.py --refresh         # force re-download of source data
+```
+
+That's it. Outputs are written to `data/processed/` and `output/`.
+
+## Outputs
+
+| File | Contents |
+|------|----------|
+| `data/processed/matches.json` | Per-team match records (goals, results, timeline) |
+| `data/processed/summary.json` | Comparison summary (form, goals for/against, timing) |
+| `data/processed/discipline.json` | Cards per team + per-match detail (FIFA) |
+| `data/processed/lineups.json` | Formation + starting XI per match (FIFA) |
+| `output/goals_per_game.png` | Goals for vs against, per game |
+| `output/half_split.png` | First- vs second-half goal timing |
+| `output/cumulative_gd.png` | Form trajectory (cumulative goal difference) |
+| `output/discipline.png` | Yellow/red cards by team |
+| `output/summary.md` | 150–250 word English recap |
+
+## Run the tests
+
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt   # if not already installed
+python -m pytest -v
+```
 
 ## Data sources
 
 1. **[openfootball/worldcup.json](https://github.com/openfootball/worldcup.json)**
-   (public domain) — real match results and goal timelines. Used for goals,
-   results, and goal timing.
+   (public domain, no key) — real match results and goal timelines. Used for
+   goals, results, and goal timing.
 2. **Unofficial FIFA API** (`api.fifa.com/api/v3`, no key) — used by `src/fifa.py`
-   for **cards (discipline) and lineups/formations**, which openfootball lacks.
-   Competition `17`, season `285023` (WC2026). This is an undocumented endpoint;
-   it can change without notice, so requests are cached and kept low-volume. It
-   does **not** expose possession or shots (that field is null / absent). If it
-   is unreachable, `main.py` degrades gracefully to goals-only output.
+   for **cards (discipline) and lineups/formations**, which openfootball lacks
+   (competition `17`, season `285023` = WC2026). Undocumented endpoint, so
+   requests are cached and kept low-volume. If it is unreachable, `main.py`
+   degrades gracefully to goals-only output.
 
-Still **not** available for free from either source: possession, shots, shot
-efficiency, xG. Those are deliberately left out rather than guessed. To add them,
+**Not available for free** from either source: possession, shots, shot
+efficiency, xG. These are deliberately left out (never fabricated). To add them,
 swap the fetch/transform layer for a paid adapter (API-Football paid tier or
 BALLDONTLIE) that emits the same `data/processed/matches.json` shape.
 
-## Setup
+## Project layout
 
-```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+```
+main.py                 Pipeline entry point (fetch → transform → analyze → visualize → recap)
+src/fetch.py            Download + cache the openfootball dataset
+src/transform.py        Team-oriented per-match records + goal-timing
+src/analyze.py          Comparison summary (form, goals, timing)
+src/fifa.py             Unofficial FIFA API adapter (cards + lineups)
+src/visualize.py        Charts (matplotlib)
+src/write_summary.py    Templated English recap
+tests/                  pytest suite (27 tests)
 ```
 
-## Run
+## Notes
 
-```bash
-python main.py            # uses cached data if present
-python main.py --refresh  # re-download source data
-```
-
-Outputs:
-- `data/processed/matches.json` — per-team match records (goals/results)
-- `data/processed/summary.json` — comparison summary
-- `data/processed/discipline.json` — cards per team + per-match detail (FIFA)
-- `data/processed/lineups.json` — formation + starting XI per match (FIFA)
-- `output/goals_per_game.png`, `output/half_split.png`, `output/cumulative_gd.png`,
-  `output/discipline.png`
-- `output/summary.md` — 150–250 word English recap
-
-## Test
-
-```bash
-python -m pytest -v
-```
-
-## Enum notes (FIFA adapter)
-
-Grounded in observed WC2026 data: player `Status` 1 = starter / 2 = bench;
-`Position` 0=GK, 1=DEF, 2=MID, 3=FWD; booking `Card` 1 = yellow (2/3 = red per
-FIFA's standard enum; only yellows appeared in the current dataset).
+- Data is cached under `data/raw/` (git-ignored) so reruns don't re-hit the network.
+  Use `--refresh` to update.
+- FIFA enum mappings are grounded in observed WC2026 data: player `Status`
+  1=starter / 2=bench; `Position` 0=GK, 1=DEF, 2=MID, 3=FWD; booking `Card`
+  1=yellow (2/3=red per FIFA's standard enum; only yellows appeared this tournament).
